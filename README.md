@@ -9,6 +9,11 @@ Same hosting as before: one Render service, `npm install` / `npm start`, push to
 | brim | Brim | 1-30 | Your original, physics unchanged |
 | typing | Typing Race | 1-30 | Server validates every word and caps speed at ~240 WPM |
 | tictactoe | Tic-Tac-Toe | 2-30 | Knockout bracket, byes for odd counts, draws replay with sides swapped, 3rd draw = coin flip, 15s move timer |
+| cards | Card Call | 2-30 | Everyone picks 5 cards (40s, auto-filled if you run out of time). The dealer throws cards one by one from a shuffled, endless deck; first to have all 5 thrown wins, ties share 1st. Players may hold the same cards |
+| maze | Maze Race | 1-30 | 24x24 maze, fully visible, marked start and exit. Steer with arrow keys/WASD, or hold the mouse / finger and drag toward where you want to go (no auto-pathing). Server validates every step. 3 min cap, 30s grace after the first escape |
+| oddone | Odd One Out | 1-30 | Grid of look-alikes with one different. 8 rounds: similar emoji, then mirrored symbols, then mirrored letters (b/d, p/q, 6/9); grid grows 5x5 to 9x9 and later rounds tilt and resize cells. 5/3/2/1 points for fastest taps, wrong tap freezes you 2s |
+
+Tuning knobs: top of `games/maze.js` (`N` size, `NEWEST` corridor style, `STEP_MS` speed cap, `MAX_MS`, `GRACE_MS`, `LOOPS`) and top of `games/cards.js` (`PICK_MS`, `DRAW_MS`, `HAND`).
 
 ## How a session works
 - Private room: the host picks each game from the menu. Public room: everyone votes, and the host presses "Start game" (most votes wins). There is no auto-start timer.

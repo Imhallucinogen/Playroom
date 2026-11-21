@@ -122,3 +122,52 @@ li.win{background:var(--sun);border:2px solid var(--ink)}li.out{color:#d6003f}
 .mini .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%}
 .mini .nm .t{background:var(--sun);border-radius:4px;padding:0 3px}
 .mini .nm .w{background:var(--mint);border-radius:4px;padding:0 3px}
+
+/* ---------- Card Call ---------- */
+.cd-sheet{display:flex;flex-direction:column;gap:10px;text-align:center;align-items:stretch}
+.cd-slots,.cd-hand,.cd-deal{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.cd-meta{font-weight:800;font-size:13px;opacity:.7;min-height:1.2em}
+.pc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;aspect-ratio:5/7;min-width:0;padding:0;margin:0;font:inherit;font-weight:800;line-height:1;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;box-shadow:0 2px 0 var(--ink)}
+.pc.red{color:#d6003f}
+.pc .cr{font-size:1.15em}.pc .cs{font-size:1.25em}
+button.pc{cursor:pointer;transition:transform .08s}
+button.pc:hover{transform:translateY(-2px)}
+.pc.sel{background:var(--sun);transform:translateY(-4px);box-shadow:0 4px 0 var(--ink)}
+.pc.hit{background:var(--mint)}
+.pc.empty{background:repeating-linear-gradient(45deg,#e6dcff 0 6px,#f3edff 6px 12px);box-shadow:none;border-style:dashed}
+.cd-slots .pc{width:clamp(48px,14vw,70px);font-size:clamp(16px,4.4vw,22px)}
+.cd-hand .pc.md{width:clamp(52px,15vw,76px);font-size:clamp(17px,4.6vw,24px)}
+.pc.big{width:clamp(84px,24vw,110px);font-size:clamp(28px,8vw,38px)}
+.cd-hist{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;max-height:112px;overflow:auto}
+.pc.sm{width:30px;font-size:11px;border-width:1.5px;border-radius:5px;box-shadow:none}
+.flip{animation:cdflip .35s ease-out}
+@keyframes cdflip{from{transform:rotateY(90deg) scale(.7);opacity:.3}to{transform:none;opacity:1}}
+.cd-grid{width:min(100%,760px);display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;padding:4px 2px 10px}
+.cd-grid .pc{font-size:15px}
+@media(min-width:700px){.cd-grid{grid-template-columns:repeat(13,1fr)}}
+.cd-board{width:min(100%,760px);display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.cd-p{display:flex;justify-content:space-between;align-items:center;gap:6px;background:rgba(255,253,247,.94);border:2px solid var(--ink);border-radius:10px;padding:4px 8px;font-weight:800;font-size:12px}
+.cd-p.me{background:var(--sun)}.cd-p.win{background:var(--mint)}
+.cd-p .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pips{display:flex;gap:3px;flex:none}
+.pip{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.pip.on{background:var(--mint)}
+.cd-p.win .pip.on{background:var(--ink)}
+
+/* ---------- Maze Race ---------- */
+#stage>.mz-root{position:fixed;inset:0;pointer-events:none}
+.mz-hit{position:fixed;inset:0;pointer-events:auto;touch-action:none;cursor:crosshair}
+.mz-msg{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));padding:0 12px;text-align:center;color:#fff;font-weight:800;font-size:14px;text-shadow:0 2px 0 var(--ink);pointer-events:none}
+.mz-fin{position:fixed;left:12px;top:56px;width:auto;min-width:150px;max-width:60vw;padding:8px 10px;font-size:12px;font-weight:800;box-shadow:4px 4px 0 var(--pink);border-radius:12px;pointer-events:none}
+.mz-fin div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Odd One Out ---------- */
+.od-sheet{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.od-grid{width:min(100%,520px);display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;background:var(--ink);padding:4px;border-radius:14px;transition:filter .15s}
+.od-grid.frozen{filter:grayscale(1) brightness(.8);animation:odshake .3s}
+@keyframes odshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.od-c{aspect-ratio:1;border:0;border-radius:8px;background:var(--paper);font-size:clamp(18px,calc(68vw / var(--n)),40px);font-weight:800;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
+.od-c span{display:block;pointer-events:none}
+.od-c:hover:not(:disabled){background:#fff3c2}
+.od-c:disabled{cursor:default}
+.od-c.ans{background:var(--mint);box-shadow:inset 0 0 0 3px var(--ink)}
